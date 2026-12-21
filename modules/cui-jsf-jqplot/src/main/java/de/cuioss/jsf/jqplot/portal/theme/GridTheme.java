@@ -31,14 +31,14 @@ import java.io.Serializable;
  *
  * <pre>
  * grid: {
-           drawGridlines: true,
-           gridLineColor: "#cccccc",
-           gridLineWidth: 1,
-           backgroundColor: "#fffdf6",
-           borderColor: "#999999",
-           borderWidth: 2,
-           shadow: true
-       }
+            drawGridlines: true,
+            gridLineColor: "#cccccc",
+            gridLineWidth: 1,
+            backgroundColor: "#fffdf6",
+            borderColor: "#999999",
+            borderWidth: 2,
+            shadow: true
+        }
  * </pre>
  *
  * @author i000576
