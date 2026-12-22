@@ -14,14 +14,14 @@
             <!-- Incoming-->
             <dependency>
                 <groupId>de.cuioss</groupId>
-                <artifactId>java-ee-10-bom</artifactId>
+                <artifactId>jakarta-ee-bom</artifactId>
                 <version>${version.cui.parent}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
             <dependency>
                 <groupId>de.cuioss</groupId>
-                <artifactId>java-ee-orthogonal</artifactId>
+                <artifactId>jakarta-ee-orthogonal</artifactId>
                 <version>${version.cui.parent}</version>
                 <type>pom</type>
                 <scope>import</scope>
