@@ -1,9 +1,12 @@
+const fs = require('fs');
+
 module.exports = function(grunt) {
 
     const tscOutput = 'target/tsc/**.js';
     const uglifyOutput = 'target/uglify/';
     const uglifySrc = uglifyOutput + 'cui.js';
     const uglifyMin = uglifyOutput + 'cui.min.js';
+    const jasmineVersion = grunt.file.readJSON('node_modules/jasmine-core/package.json').version;
     const jasmineSpecs = "src/test/resources/javascript/spec[sS]pec.?(m)js";
 
     // Project configuration.
@@ -48,7 +51,8 @@ module.exports = function(grunt) {
                 // empty, the generated _SpecRunner.html carried no boot script at all,
                 // jasmine never initialised, no spec ran - and because the reporter never
                 // signalled completion the task hung forever instead of failing.
-                version: '5.9.0',
+                // The version is the one package.json pins, see the task "jasmine-core".
+                version: jasmineVersion,
                 specs: 'src/test/resources/javascript/spec/**/*[sS]pec.?(m)js',
                 vendor: 'src/test/resources/javascript/spec/lib/**/*.js',
 
@@ -67,7 +71,15 @@ module.exports = function(grunt) {
     grunt.loadNpmTasks('grunt-contrib-jasmine');
 
 
+    // grunt-contrib-jasmine downloads jasmine-core itself unless it finds it in this directory. It
+    // does so with pacote, which cannot unpack anything with tar 8, the first version without known
+    // vulnerabilities (see "overrides" in package.json). The copy also makes the build use the
+    // version and checksum of package-lock.json.
+    grunt.registerTask('jasmine-core', 'Put the locked jasmine-core where grunt-contrib-jasmine looks for it', function() {
+        fs.cpSync('node_modules/jasmine-core', `node_modules/grunt-contrib-jasmine/.jasmine/${jasmineVersion}`, {recursive: true});
+    });
+
     // Default task(s).
-    grunt.registerTask('default', ['clean', 'ts', 'jshint', 'uglify', 'jasmine']);
+    grunt.registerTask('default', ['clean', 'ts', 'jshint', 'uglify', 'jasmine-core', 'jasmine']);
 
 };
