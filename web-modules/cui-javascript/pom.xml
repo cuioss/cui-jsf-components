@@ -72,7 +72,7 @@
                 <executions>
                     <execution>
                         <id>unpack-thirdparty</id>
-                        <phase>package</phase>
+                        <phase>prepare-package</phase>
                         <goals>
                             <goal>unpack</goal>
                         </goals>
@@ -97,7 +97,7 @@
                 <executions>
                     <execution>
                         <id>copy-files</id>
-                        <phase>package</phase>
+                        <phase>prepare-package</phase>
                         <goals>
                             <goal>copy-resources</goal>
                         </goals>
@@ -118,7 +118,7 @@
                     </execution>
                     <execution>
                         <id>copy-cuijs</id>
-                        <phase>package</phase>
+                        <phase>prepare-package</phase>
                         <goals>
                             <goal>copy-resources</goal>
                         </goals>
