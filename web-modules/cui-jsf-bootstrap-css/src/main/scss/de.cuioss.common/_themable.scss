@@ -1,3 +1,5 @@
+@use "sass:color";
+
 // will override standard bootstrap variable (bs-mapping).
 $application-font-size-base: 12px !default;
 
@@ -56,7 +58,7 @@ $component-active-hover-border-color: $component-active-border-color !default;
 
 // The colors for e.g. panel header, etc. maps to .ui-widget-content .ui-state-error
 $component-error-bg: #f2dede !default;
-$component-error-border-color: darken(adjust-hue($component-error-bg, -10), 5%) !default;
+$component-error-border-color: darken(color.adjust($component-error-bg, $hue: -10, $space: hsl), 5%) !default;
 $component-error-color: #a94442 !default;
 
 // The colors for e.g. panel header, etc. maps to .ui-widget-content .ui-state-highlight

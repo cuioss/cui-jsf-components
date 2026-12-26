@@ -1,0 +1,15 @@
+// Sass 2 no longer has the global functions lighten() and darken() and would write a call of them
+// unchanged into the css. color.adjust(), the documented replacement, does not stop at black and
+// white: it results in values like hsl(0, 0%, -5%). These two do, as the former ones did.
+// Has to be the first import of each stylesheet.
+@use "sass:color";
+@use "sass:math";
+
+@function lighten($color, $amount) {
+  $lightness: color.channel($color, "lightness", $space: hsl) + $amount;
+  @return color.change($color, $lightness: math.clamp(0%, $lightness, 100%), $space: hsl);
+}
+
+@function darken($color, $amount) {
+  @return lighten($color, -$amount);
+}

@@ -42,34 +42,34 @@
     margin-bottom: $form-group-margin-bottom - 10px;
     @media (min-width: $screen-xs-min) {
       div[class^='col-xs'] {
-        padding-left: ($grid-gutter-width / 2) - 11px;
+        padding-left: ($grid-gutter-width * 0.5) - 11px;
       }
       label[class*='col-xs'] {
-        padding-right: ($grid-gutter-width / 2) - 11px;
+        padding-right: ($grid-gutter-width * 0.5) - 11px;
       }
     }
     @media (min-width: $screen-sm-min) {
       div[class^='col-sm'] {
-        padding-left: ($grid-gutter-width / 2) - 11px;
+        padding-left: ($grid-gutter-width * 0.5) - 11px;
       }
       label[class*='col-sm'] {
-        padding-right: ($grid-gutter-width / 2) - 11px;
+        padding-right: ($grid-gutter-width * 0.5) - 11px;
       }
     }
     @media (min-width: $screen-md-min) {
       div[class^='col-md'] {
-        padding-left: ($grid-gutter-width / 2) - 11px;
+        padding-left: ($grid-gutter-width * 0.5) - 11px;
       }
       label[class*='col-md'] {
-        padding-right: ($grid-gutter-width / 2) - 11px;
+        padding-right: ($grid-gutter-width * 0.5) - 11px;
       }
     }
     @media (min-width: $screen-lg-min) {
       div[class^='col-lg'] {
-        padding-left: ($grid-gutter-width / 2) - 11px;
+        padding-left: ($grid-gutter-width * 0.5) - 11px;
       }
       label[class*='col-lg'] {
-        padding-right: ($grid-gutter-width / 2) - 11px;
+        padding-right: ($grid-gutter-width * 0.5) - 11px;
       }
     }
     > .form-control-static {

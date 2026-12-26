@@ -1,3 +1,5 @@
+@use "sass:color";
+
 $component-base-bg: #fff;
 
 $application-body-bg: linear-gradient(to bottom, #f8f8f8 0px, #fff 250px) fixed;
@@ -31,7 +33,7 @@ $component-active-hover-border-color: $component-active-border-color;
 
 // The colors for e.g. panel header, etc. maps to .ui-widget-content .ui-state-error
 $component-error-bg: #f2dede;
-$component-error-border-color: darken(adjust-hue($component-error-bg, -10), 5%);
+$component-error-border-color: darken(color.adjust($component-error-bg, $hue: -10, $space: hsl), 5%);
 $component-error-color: #a94442;
 
 // The colors for e.g. panel header, etc. maps to .ui-widget-content .ui-state-highlight

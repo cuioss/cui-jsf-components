@@ -21,7 +21,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ./mvnw clean install -pl modules/cui-jsf-api
 ```
 
-Web modules (cui-javascript, cui-jsf-bootstrap-css) use frontend-maven-plugin which automatically runs Node.js/Grunt during `mvnw install` -- no separate npm commands needed for normal builds.
+Web modules (cui-javascript, cui-jsf-bootstrap-css) use frontend-maven-plugin which automatically runs `npm ci` and `npm run build` during `mvnw install` -- no separate npm commands needed for normal builds.
 
 ## Git Workflow
 
@@ -57,8 +57,8 @@ cui-jsf-components (root POM)
 │   ├── cui-jsf-dev/              # Developer documentation components (source code display, metadata)
 │   └── cui-jsf-test/             # Testing infrastructure: mock producers, @EnableJSFCDIEnvironment
 └── web-modules/                  # Aggregator for frontend resource modules
-    ├── cui-javascript/           # TypeScript→Grunt→minified JS (jQuery integration)
-    └── cui-jsf-bootstrap-css/    # SCSS→Grunt→compiled CSS (Bootstrap 5 + CUI styles)
+    ├── cui-javascript/           # TypeScript→minified JS (jQuery integration)
+    └── cui-jsf-bootstrap-css/    # SCSS→compiled CSS (Bootstrap 5 + CUI styles)
 ```
 
 ### Module Dependencies (bottom-up)
@@ -105,9 +105,9 @@ Located in `de.cuioss.jsf.api.components.renderer`:
 
 ### Web Resource Build Pipeline
 
-Both web modules use `frontend-maven-plugin` with Node.js v20.11.1:
-- **cui-javascript**: TypeScript → Grunt (ts-plugin + uglify) → minified JS in `META-INF/resources/`
-- **cui-jsf-bootstrap-css**: SCSS → Grunt (grunt-sass) → CSS in `META-INF/resources/de.cuioss.portal.css/`
+Both web modules use `frontend-maven-plugin` with the Node.js version of cui-parent-pom (`frontend.node.version`) and the scripts of their `package.json`:
+- **cui-javascript**: TypeScript → `tsc` → `bundle.js` (uglify-js) → `cui.js` and `cui.min.js` in `META-INF/resources/`, tested with jasmine and jsdom
+- **cui-jsf-bootstrap-css**: SCSS → `sass` → CSS in `META-INF/resources/de.cuioss.portal.css/`
 
 ## Code Standards
 

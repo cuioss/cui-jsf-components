@@ -1,17 +1,17 @@
 {
   "name": "cui",
   "version": "4.0.0",
+  "private": true,
   "description": "Compile and package cui bootstrap css files",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/cuioss/cui-jsf-components.git"
   },
+  "scripts": {
+    "build": "sass --load-path=. --style=expanded --no-source-map --silence-deprecation=import src/main/scss/de.cuioss.portal.css/application-default.scss:target/sass_target/application-default.css src/main/scss/de.cuioss.portal.css/icons.scss:target/sass_target/icons.css"
+  },
   "devDependencies": {
-    "grunt": "^1.6.3",
-    "grunt-cli": "^1.4.3",
-    "grunt-contrib-clean": "^2.0.1",
-    "grunt-sass-modern": "^3.3.0",
-    "sass": "^1.97.0"
+    "sass": "^2.3.0"
   }
 }

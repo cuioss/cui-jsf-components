@@ -21,3 +21,23 @@ updates:
       # is resolved.
       - dependency-name: "org.apache.maven:apache-maven"
         versions: [">= 3.10.0"]
+
+  - package-ecosystem: npm
+    directory: "/web-modules/cui-javascript"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 3
+      semver-major-days: 7
+      semver-minor-days: 3
+      semver-patch-days: 1
+
+  - package-ecosystem: npm
+    directory: "/web-modules/cui-jsf-bootstrap-css"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 3
+      semver-major-days: 7
+      semver-minor-days: 3
+      semver-patch-days: 1
