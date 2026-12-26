@@ -1,7 +1,9 @@
+@use "sass:math";
+
 @mixin preview-picture($size) {
 	vertical-align: top;
 	text-align: center;
-	padding: 0 $grid-gutter-width/4 0 0;
+	padding: 0 $grid-gutter-width*0.25 0 0;
 	overflow: hidden;
 	border-radius: 50%;
 	height: $size;
@@ -20,7 +22,7 @@
 	}
 	
 	> .cui-icon {
-	    font-size: ceil(($size / 1.9)) !important;
+	    font-size: math.ceil(math.div($size, 1.9)) !important;
 	    padding: 6px;
 	    background-color: $image-icon-bg;
 	    border-radius: 50%;

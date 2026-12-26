@@ -1,3 +1,5 @@
+@use "sass:color";
+
 //
 // selectize.bootstrap3.css (v0.12.3) - Bootstrap 3 Theme
 // Copyright (c) 2013–2015 Brian Reavis & contributors
@@ -34,7 +36,7 @@ $selectize-color-optgroup: $dropdown-bg !default;
 $selectize-color-optgroup-text: $dropdown-header-color !default;
 $selectize-color-optgroup-border: $dropdown-divider-bg !default;
 $selectize-color-dropdown: $dropdown-bg !default;
-$selectize-color-dropdown-border-top: mix($input-border, $input-bg, 0.8) !default;
+$selectize-color-dropdown-border-top: color.mix($input-border, $input-bg, 0.8%) !default;
 $selectize-color-dropdown-item-active: $dropdown-link-hover-bg !default;
 $selectize-color-dropdown-item-active-text: $dropdown-link-hover-color !default;
 $selectize-color-dropdown-item-create-active-text: $dropdown-link-hover-color !default;
@@ -111,7 +113,7 @@ $selectize-arrow-offset: $selectize-padding-x + 5px !default;
     }
     &.focus {
         $color: $input-border-focus;
-        $color-rgba: rgba(red($color), green($color), blue($color), .6);
+        $color-rgba: rgba(color.channel($color, 'red', $space: rgb), color.channel($color, 'green', $space: rgb), color.channel($color, 'blue', $space: rgb), .6);
         border-color: $color;
         outline: 0;
         @include selectize-box-shadow ("inset 0 1px 1px rgba(black, .075), 0 0 8px #{$color-rgba}");

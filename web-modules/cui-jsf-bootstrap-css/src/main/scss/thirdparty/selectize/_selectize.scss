@@ -1,3 +1,6 @@
+@use "sass:math";
+@use "sass:color";
+
 
 // base styles
 
@@ -23,7 +26,7 @@ $selectize-color-dropdown-border: $selectize-color-border !default;
 $selectize-color-dropdown-border-top: #f0f0f0 !default;
 $selectize-color-dropdown-item-active: #f5fafd !default;
 $selectize-color-dropdown-item-active-text: #495c68 !default;
-$selectize-color-dropdown-item-create-text: rgba(red($selectize-color-text), green($selectize-color-text), blue($selectize-color-text), 0.5) !default;
+$selectize-color-dropdown-item-create-text: rgba(color.channel($selectize-color-text, 'red', $space: rgb), color.channel($selectize-color-text, 'green', $space: rgb), color.channel($selectize-color-text, 'blue', $space: rgb), 0.5) !default;
 $selectize-color-dropdown-item-create-active-text: $selectize-color-dropdown-item-active-text !default;
 $selectize-color-optgroup: $selectize-color-dropdown !default;
 $selectize-color-optgroup-text: $selectize-color-text !default;
@@ -80,7 +83,7 @@ $selectize-caret-margin-rtl: 0 4px 0 -2px !default;
     box-sizing: $type;
 }
 @mixin selectize-vertical-gradient ($color-top, $color-bottom) {
-    background-color: mix($color-top, $color-bottom, 60%);
+    background-color: color.mix($color-top, $color-bottom, 60%);
     background-image: -moz-linear-gradient(top, $color-top, $color-bottom); // FF 3.6+
     background-image: -webkit-gradient(linear, 0 0, 0 100%, from($color-top), to($color-bottom)); // Safari 4+, Chrome 2+
     background-image: -webkit-linear-gradient(top, $color-top, $color-bottom); // Safari 5.1+, Chrome 10+
@@ -166,9 +169,9 @@ $selectize-caret-margin-rtl: 0 4px 0 -2px !default;
     }
     .selectize-control.multi &.disabled > div {
         &, &.active {
-            color: lighten(desaturate($selectize-color-item-text, 100%), $selectize-lighten-disabled-item-text);
-            background: lighten(desaturate($selectize-color-item, 100%), $selectize-lighten-disabled-item);
-            border: $selectize-width-item-border solid lighten(desaturate($selectize-color-item-border, 100%), $selectize-lighten-disabled-item-border);
+            color: lighten(color.adjust($selectize-color-item-text, $saturation: -100%, $space: hsl), $selectize-lighten-disabled-item-text);
+            background: lighten(color.adjust($selectize-color-item, $saturation: -100%, $space: hsl), $selectize-lighten-disabled-item);
+            border: $selectize-width-item-border solid lighten(color.adjust($selectize-color-item-border, $saturation: -100%, $space: hsl), $selectize-lighten-disabled-item-border);
         }
     }
     > input {
@@ -273,7 +276,7 @@ $selectize-caret-margin-rtl: 0 4px 0 -2px !default;
         position: absolute;
         top: 50%;
         right: $selectize-arrow-offset;
-        margin-top: round((-1 * $selectize-arrow-size / 2));
+        margin-top: math.round((-1 * $selectize-arrow-size * 0.5));
         width: 0;
         height: 0;
         border-style: solid;

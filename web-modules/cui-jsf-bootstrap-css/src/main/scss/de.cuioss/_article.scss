@@ -2,7 +2,7 @@ article, section {
     word-wrap: break-word;
     > h1, > form > h1 {
 	    border-bottom: 1px solid $panel-default-border;
-	    padding-bottom: $line-height-computed/2;
+	    padding-bottom: $line-height-computed * 0.5;
 	    display: flex;
 	    align-items: baseline;
 	    font-size: $font-size-h2;

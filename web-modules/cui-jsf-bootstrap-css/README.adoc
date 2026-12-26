@@ -25,13 +25,13 @@ The css module for the cui jsf bootstrap components. The resulting css-files can
 
 == Build-Structure
 
-In contrast to other cuioss modules, this module relies entirely on nodes.js / grunt creating the csss
+In contrast to other cuioss modules, this module relies entirely on Node.js / npm creating the css, using `sass`.
 
-using the nodes.js/grunt stack.
+`npm ci` followed by `npm run build` does this.
 
 Therefore the development can completely take place in specialized tools like VS-Code or similar.
 
-The maven build again calls the grunt task using https://github.com/eirslett/frontend-maven-plugin[frontend-maven-plugin] 
+The maven build calls the same two commands using https://github.com/eirslett/frontend-maven-plugin[frontend-maven-plugin]
 that results in the files being created under `/target/sass_target/`.
 These files will be copied by maven to the appropriate directory and package to a jar-file.
 

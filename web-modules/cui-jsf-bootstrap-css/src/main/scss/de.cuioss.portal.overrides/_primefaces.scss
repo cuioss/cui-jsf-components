@@ -107,7 +107,7 @@
     &::after {
       font-family: "cui-icon-font";
       font-size: $font-size-h2;
-      left: $alert-padding / 2;
+      left: $alert-padding * 0.5;
       line-height: 1;
       margin-top: -0.5em;
       position: absolute;

@@ -1,12 +1,12 @@
 {
   "compilerOptions": {
-    "target": "es5",
+    "target": "es2015",
     "module": "commonjs",
-    "rootDir": "src/main/resources/META-INF/resources/de.cuioss.javascript",
-    "outDir": "target/tsc",
-    "removeComments": false,
+    "strict": false,
     "noImplicitAny": true,
-    "sourceMap": true
+    "types": [],
+    "rootDir": "src/main/resources/META-INF/resources/de.cuioss.javascript",
+    "outDir": "target/tsc"
   },
   "files": [
     "src/main/resources/META-INF/resources/de.cuioss.javascript/cui.ts",
