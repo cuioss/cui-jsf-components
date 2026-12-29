@@ -22,7 +22,12 @@ on:
     types: [closed]
     paths:
       - '.github/project.yml'
+  workflow_dispatch:
 ```
+
+Merging the PR publishes only when `release.current-version` changed and no tag for that version
+exists; the central guard refuses every other `project.yml` change. A `workflow_dispatch` run has no
+such guard and always publishes.
 
 So this skill never runs Maven release goals by hand. Its job is to produce and merge the
 correct `project.yml` change; the reusable `cuioss-organization` release workflow does
@@ -71,8 +76,7 @@ git checkout main && git pull --ff-only origin main
 
 ### Step 4 — Create the release branch
 
-The Maven CI workflow only triggers on `main, "feature/*", "fix/*", "chore/*", "release/*", "dependabot/**"`. Any other prefix skips the `build`
-check and blocks the merge:
+Branch name uses the `chore/` prefix:
 
 ```bash
 git checkout -b chore/release_<version>
@@ -121,9 +125,7 @@ gh pr checks <pr#> --repo cuioss/cui-jsf-components --watch
   ```bash
   gh api --paginate repos/cuioss/cui-jsf-components/pulls/<pr#>/comments
   ```
-- **Unresolved review threads block the merge.** A PR can show every check green and still
-  report `BLOCKED` purely because a bot thread is open. Do not misread that as a
-  branch-protection or approval problem.
+- List the review threads and resolve each one, even where every check is green:
   ```bash
   gh api graphql --paginate -f query='query($endCursor:String){repository(owner:"cuioss",name:"cui-jsf-components"){pullRequest(number:<pr#>){reviewThreads(first:100,after:$endCursor){pageInfo{hasNextPage endCursor} nodes{id isResolved}}}}}'
   gh api graphql -f query='mutation{resolveReviewThread(input:{threadId:"<id>"}){thread{isResolved}}}'
@@ -134,12 +136,18 @@ gh pr checks <pr#> --repo cuioss/cui-jsf-components --watch
 ### Step 9 — Merge → the release starts automatically
 
 ```bash
-gh pr merge <pr#> --repo cuioss/cui-jsf-components --squash --delete-branch
+gh pr merge <pr#> --repo cuioss/cui-jsf-components --squash
 ```
 
-If the repo has a merge queue, `--delete-branch` is rejected and the queue picks the
-strategy — drop the flag and re-run. Merging the `project.yml` change fires `release.yml`;
-do **not** dispatch the release by hand unless the auto-trigger demonstrably did not fire.
+`main` has a merge queue, so this enqueues the PR (`--delete-branch` is rejected; the queue
+deletes the head branch). Poll until the PR reports `MERGED` before looking for the release run:
+
+```bash
+gh pr view <pr#> --repo cuioss/cui-jsf-components --json state --jq .state
+```
+
+Merging the `project.yml` change fires `release.yml`; do **not** dispatch the release by hand
+unless the auto-trigger demonstrably did not fire.
 
 ### Step 10 — Wait for the Release workflow
 
@@ -240,8 +248,8 @@ collapsed or dropped.
 
 - The release is triggered by **merging a `.github/project.yml` change** — never hand-run
   Maven release goals.
-- Branch prefix **must** be one CI accepts, or the build check skips and the merge blocks.
+- Name the release branch `chore/release_<version>`.
 - Never merge a red PR; fix and re-wait.
-- Every review comment gets a reply **and** gets resolved — unresolved threads block the merge.
+- Every review comment gets a reply **and** gets resolved before the merge.
 - Verify the published release is **not a draft** and actually resolves from Maven Central.
 - Temporary files go under `.plan/temp/`.
